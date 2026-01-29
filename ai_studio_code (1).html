@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Human ❤️</title>
+
+<!-- Libraries: QR Code & Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+  :root {
+    --primary: #ff4d6d;
+    --secondary: #ff758c;
+    --bg: #fff0f3;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  section {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.95);
+    max-width: 500px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease-out;
+    position: relative;
+  }
+
+  h1 { color: var(--primary); margin-bottom: 20px; }
+  p { font-size: 18px; line-height: 1.6; color: #444; }
+
+  .btn-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    background: var(--primary);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+  }
+
+  button:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: #e63e5c;
+  }
+
+  #no-btn {
+    background: #999;
+    position: relative;
+  }
+
+  .hidden { display: none; }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+  }
+
+  .photos img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  #timer {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 20px 0;
+  }
+
+  .heart {
+    position: fixed;
+    font-size: 20px;
+    user-select: none;
+    z-index: -1;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  #qr {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 BACKGROUND MUSIC -->
+<!-- To use music: Change the src to a direct link or 'music.mp3' if it's in the same folder -->
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1" style="display:none"></iframe>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="card">
+    <h1>Hey You ❤️</h1>
+    <p>
+      Yes… YOU.<br><br>
+      The one who stole my heart, my hoodies,
+      my fries 🍟, and somehow my entire future.
+    </p>
+    <button onclick="next('intro','letter')">Tap me 🥺</button>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section id="letter" class="hidden">
+  <div class="card">
+    <h1>My Heart in Words 💌</h1>
+    <p>
+      Loving you feels like home.<br><br>
+      You’re my best friend, my comfort person,
+      and the reason I smile at my phone like an idiot.<br><br>
+      I love you — even when you steal all the blankets.
+    </p>
+    <button onclick="next('letter','photos')">Our Memories 📸</button>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section id="photos" class="hidden">
+  <div class="card">
+    <h1>Us Being Us 🥰</h1>
+    <div class="photos">
+      <!-- REPLACE THESE URLS WITH YOUR OWN PHOTOS -->
+      <img src="https://via.placeholder.com/300x400?text=Us+1" alt="Memory 1">
+      <img src="https://via.placeholder.com/300x400?text=Us+2" alt="Memory 2">
+      <img src="https://via.placeholder.com/300x400?text=Us+3" alt="Memory 3">
+    </div>
+    <p>Every picture is a reason why I choose you.</p>
+    <button onclick="next('photos','countdown')">How long has it been? ⏳</button>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown" class="hidden">
+  <div class="card">
+    <h1>Our Love Clock ❤️</h1>
+    <p>Time since our story began:</p>
+    <div id="timer">Loading...</div>
+    <button onclick="next('countdown','final')">One final question... 💍</button>
+  </div>
+</section>
+
+<!-- PROPOSAL -->
+<section id="final" class="hidden">
+  <div class="card">
+    <h1>Will you stay? 💖</h1>
+    <p>
+      Through the laughs, the late-night talks, 
+      the snacks, and the adventures...<br><br>
+      Will you keep choosing me?
+    </p>
+    <div class="btn-container">
+      <button onclick="yes()">YES! 😭❤️</button>
+      <button id="no-btn" onmouseover="moveNo()">No 🙄</button>
+    </div>
+    <div id="qr"></div>
+  </div>
+</section>
+
+<script>
+  // Navigation
+  function next(current, nextId){
+    document.getElementById(current).classList.add("hidden");
+    document.getElementById(nextId).classList.remove("hidden");
+  }
+
+  // "Yes" Action
+  function yes(){
+    confetti({
+      particleCount: 150,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#ff4d6d', '#ff758c', '#ffffff']
+    });
+    alert("I LOVE YOU! Forever it is. ❤️");
+  }
+
+  // "No" Button Prank
+  function moveNo() {
+    const btn = document.getElementById("no-btn");
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+    btn.style.position = "fixed";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+  }
+
+  // Anniversary Date (YYYY, MM-1, DD)
+  // Note: January is 0, February is 1, etc.
+  const startDate = new Date(2023, 0, 1); 
+
+  function updateTimer(){
+    const now = new Date();
+    const diff = now - startDate;
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    document.getElementById("timer").innerHTML =
+      `${d} days, ${h}h ${m}m ${s}s`;
+  }
+  setInterval(updateTimer,1000); 
+  updateTimer();
+
+  // Floating hearts background
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💖", "💝", "✨", "🌸"][Math.floor(Math.random() * 5)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+  setInterval(createHeart, 400);
+
+  // QR Code
+  new QRCode(document.getElementById("qr"), {
+    text: window.location.href,
+    width: 128,
+    height: 128
+  });
+</script>
+
+</body>
+</html>
